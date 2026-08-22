@@ -16,6 +16,7 @@ declare const ResourceTypes: any;
 declare const LandmassRegion: any;
 declare const Database: any;
 declare const FertilityBuilder: any;
+declare const DirectionTypes: any;
 
 // NOTE: the engine's own map modules are imported by absolute in-game path
 // (e.g. "/base-standard/maps/map-globals.js"). TypeScript's ambient module

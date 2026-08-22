@@ -467,6 +467,42 @@ function tagLandmasses(center: Island, ring: Island[]): void {
                    : 'WEST (no Distant Lands; treasure will not spawn)'));
 }
 
+// The stock expandCoasts() (base-standard/maps/elevation-terrain-generator.js)
+// doesn't only turn ocean adjacent to LAND into shallow water - checkExpandCoast()
+// also has a 1-in-4 chance to turn ocean adjacent to another COAST tile into
+// coast too, and it re-reads live terrain as it scans row by row, so that can
+// chain multiple tiles deep. On a normal continent that's harmless scenery
+// variation; across one of this map's moats it can occasionally bridge two
+// separate islands with a shallow-water path, letting an early coast-only
+// boat sail straight between homelands without ever crossing open ocean -
+// defeating the isolation the whole layout is built around. This reverts any
+// coast tile that isn't actually touching land back to deep ocean, so shallow
+// water is never more than one tile from a real coastline. Must run before
+// generateLakes(), which deliberately creates coast tiles further from land
+// (a lake's interior) that this would otherwise wrongly revert.
+function enforceShallowWaterLimit(width: number, height: number): void {
+    const toRevert: { x: number; y: number }[] = [];
+    for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+            if (GameplayMap.getTerrainType(x, y) !== globals.g_CoastTerrain) continue;
+
+            let touchesLand = false;
+            for (let dir = 0; dir < DirectionTypes.NUM_DIRECTION_TYPES; dir++) {
+                const adj = GameplayMap.getAdjacentPlotLocation({ x, y }, dir);
+                if (!GameplayMap.isWater(adj.x, adj.y)) { touchesLand = true; break; }
+            }
+            if (!touchesLand) toRevert.push({ x, y });
+        }
+    }
+
+    for (const t of toRevert) {
+        TerrainBuilder.setTerrainType(t.x, t.y, globals.g_OceanTerrain);
+        TerrainBuilder.setLandmassRegionId(t.x, t.y, LandmassRegion.LANDMASS_REGION_NONE);
+    }
+
+    console.log(`BETTER CLOVER: reverted ${toRevert.length} shallow-water tile(s) not adjacent to land back to deep ocean`);
+}
+
 // ============================================================================
 // SECTION 7 - BIOMES
 // ============================================================================
@@ -624,6 +660,7 @@ function generateMap(): void {
 
     TerrainBuilder.validateAndFixTerrain();
     expandCoasts(width, height);
+    enforceShallowWaterLimit(width, height);
     AreaBuilder.recalculateAreas();
     TerrainBuilder.stampContinents();
 

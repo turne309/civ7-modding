@@ -270,6 +270,28 @@ function tagLandmasses(center, ring) {
   }
   console.log(`BETTER CLOVER: region ids set - ring WEST, centre ` + (useCentre ? "EAST (Distant Lands for all six players)" : "WEST (no Distant Lands; treasure will not spawn)"));
 }
+function enforceShallowWaterLimit(width, height) {
+  const toRevert = [];
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (GameplayMap.getTerrainType(x, y) !== globals.g_CoastTerrain) continue;
+      let touchesLand = false;
+      for (let dir = 0; dir < DirectionTypes.NUM_DIRECTION_TYPES; dir++) {
+        const adj = GameplayMap.getAdjacentPlotLocation({ x, y }, dir);
+        if (!GameplayMap.isWater(adj.x, adj.y)) {
+          touchesLand = true;
+          break;
+        }
+      }
+      if (!touchesLand) toRevert.push({ x, y });
+    }
+  }
+  for (const t of toRevert) {
+    TerrainBuilder.setTerrainType(t.x, t.y, globals.g_OceanTerrain);
+    TerrainBuilder.setLandmassRegionId(t.x, t.y, LandmassRegion.LANDMASS_REGION_NONE);
+  }
+  console.log(`BETTER CLOVER: reverted ${toRevert.length} shallow-water tile(s) not adjacent to land back to deep ocean`);
+}
 function applyTemplateBiomes(islands) {
   for (const isle of islands) {
     for (const t of isle.tiles) {
@@ -392,6 +414,7 @@ function generateMap() {
   }
   TerrainBuilder.validateAndFixTerrain();
   expandCoasts(width, height);
+  enforceShallowWaterLimit(width, height);
   AreaBuilder.recalculateAreas();
   TerrainBuilder.stampContinents();
   addVolcanoes(width, height);
