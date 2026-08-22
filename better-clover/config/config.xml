@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database>
+	<!-- Registers this map script so it shows up as a selectable "Map Type" in
+	     the Advanced Options setup screen, alongside Continents Plus, Fractal,
+	     etc. Confirmed against the base game's own registration for those
+	     stock maps (Base/modules/base-standard/config/config.xml): the Maps
+	     table's primary key is (Domain, File); Domain defaults to
+	     "StandardMaps" so it's omitted here. File uses the "{modId}relative/path"
+	     convention - {better-clover-map} resolves to this mod's own package
+	     root, matching the id in better-clover.modinfo. -->
+	<Maps>
+		<Row File="{better-clover-map}maps/better-clover-map.js" Name="LOC_MAP_BETTER_CLOVER_NAME" Description="LOC_MAP_BETTER_CLOVER_DESCRIPTION" SortIndex="80"/>
+	</Maps>
+</Database>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="better-clover-map" version="1.0" xmlns="ModInfo">
+	<Properties>
+		<Name>Better Clover</Name>
+		<Description>One large circular island at the centre of the world, surrounded by a ring of six identical, completely isolated islands. Every ring island is stamped from the same template, so they are all the same size and shape. Nothing touches - the centre and all six petals are separated by open ocean. Built for exactly 6 players on Huge.</Description>
+		<Authors>Better Clover</Authors>
+		<Package>Mod</Package>
+	</Properties>
+
+	<Dependencies>
+		<Mod id="base-standard" title="LOC_MODULE_BASE_STANDARD_NAME"/>
+	</Dependencies>
+
+	<ActionCriteria>
+		<Criteria id="always">
+			<AlwaysMet></AlwaysMet>
+		</Criteria>
+	</ActionCriteria>
+
+	<ActionGroups>
+		<!-- SHELL scope: registers the map in the frontend's Maps table (see
+		     config/config.xml) so it shows up as a selectable Map Type in
+		     Advanced Options, loads the localized Name/Description shown
+		     there, and imports the script itself so the frontend can resolve
+		     it while validating the chosen setup. -->
+		<ActionGroup id="better-clover-shell" scope="shell" criteria="always">
+			<Actions>
+				<UpdateDatabase>
+					<Item>config/config.xml</Item>
+				</UpdateDatabase>
+				<UpdateText>
+					<Item>text/en_us/BetterCloverMapText.xml</Item>
+				</UpdateText>
+				<ImportFiles>
+					<Item>maps/better-clover-map.js</Item>
+				</ImportFiles>
+			</Actions>
+		</ActionGroup>
+
+		<!-- GAME scope: the map script and its text, no database work (the
+		     Maps table lives only in the frontend/configuration database, not
+		     the gameplay database). -->
+		<ActionGroup id="better-clover-game" scope="game" criteria="always">
+			<Actions>
+				<UpdateText>
+					<Item>text/en_us/BetterCloverMapText.xml</Item>
+				</UpdateText>
+				<ImportFiles>
+					<Item>maps/better-clover-map.js</Item>
+				</ImportFiles>
+			</Actions>
+		</ActionGroup>
+	</ActionGroups>
+</Mod>
