@@ -1,0 +1,1 @@
+{"version":3,"file":"StartBiasRiverNode.js","sourceRoot":"","sources":["../../../src/nodes/StartBiasRiverNode.ts"],"names":[],"mappings":";;;AAAA,yCAAsC;AAQtC,MAAa,kBAAmB,SAAQ,mBAA6B;IACjE,gBAAgB,GAAkB,IAAI,CAAC;IACvC,UAAU,GAA8B,IAAI,CAAC;IAC7C,KAAK,GAAkB,CAAC,CAAC;IAEzB,YAAY,UAAwC,EAAE;QAClD,KAAK,EAAE,CAAC;QACR,IAAI,CAAC,IAAI,CAAC,OAAO,CAAC,CAAC;IACvB,CAAC;CACJ;AATD,gDASC"}

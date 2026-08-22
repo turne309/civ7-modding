@@ -1,0 +1,17 @@
+{
+    "compilerOptions": {
+        "rootDir": ".",
+        "outDir": "dist",
+        "module": "CommonJS",
+        "moduleResolution": "node",
+        "target": "ES2022",
+        "lib": ["ES2022"],
+        "types": ["node"],
+        "declaration": true,
+        "sourceMap": true,
+        "strict": true,
+        "esModuleInterop": true,
+        "noImplicitAny": false
+    },
+    "include": ["src"]
+}

@@ -1,0 +1,1 @@
+{"version":3,"file":"GameModifierNode.js","sourceRoot":"","sources":["../../../src/nodes/GameModifierNode.ts"],"names":[],"mappings":";;;AAAA,yCAAsC;AAMtC,MAAa,gBAAiB,SAAQ,mBAA2B;IAC7D,UAAU,GAAkB,IAAI,CAAC;IAEjC,YAAY,UAAsC,EAAE;QAChD,KAAK,EAAE,CAAC;QACR,IAAI,CAAC,IAAI,CAAC,OAAO,CAAC,CAAC;IACvB,CAAC;CACJ;AAPD,4CAOC"}

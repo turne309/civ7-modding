@@ -1,0 +1,1 @@
+{"version":3,"file":"TypeNode.js","sourceRoot":"","sources":["../../../src/nodes/TypeNode.ts"],"names":[],"mappings":";;;AACA,4CAAoC;AAEpC,yCAAsC;AAOtC,MAAa,QAAS,SAAQ,mBAAmB;IAC7C,IAAI,GAAkB,MAAM,CAAC;IAC7B,IAAI,GAAsC,gBAAI,CAAC,aAAa,CAAC;IAE7D,YAAY,UAA8B,EAAE;QACxC,KAAK,EAAE,CAAC;QACR,IAAI,CAAC,IAAI,CAAC,OAAO,CAAC,CAAC;IACvB,CAAC;CACJ;AARD,4BAQC"}

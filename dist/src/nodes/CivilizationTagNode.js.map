@@ -1,0 +1,1 @@
+{"version":3,"file":"CivilizationTagNode.js","sourceRoot":"","sources":["../../../src/nodes/CivilizationTagNode.ts"],"names":[],"mappings":";;;AAAA,yCAAsC;AAQtC,MAAa,mBAAoB,SAAQ,mBAA8B;IACnE,kBAAkB,GAAkB,eAAe,CAAC;IACpD,gBAAgB,GAAkB,eAAe,CAAC;IAClD,OAAO,GAAkB,eAAe,CAAC;IAEzC,YAAY,UAAyC,EAAE;QACnD,KAAK,EAAE,CAAC;QACR,IAAI,CAAC,IAAI,CAAC,OAAO,CAAC,CAAC;IACvB,CAAC;CACJ;AATD,kDASC"}
