@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Attaches both MOD_BETTER_CLOVER_CONFUCIUS_DOUBLE_PLAYER_YIELDS and
+     MOD_BETTER_CLOVER_CONFUCIUS_DOUBLE_CITY_YIELDS (game-effects.xml) to
+     Confucius's own ability trait - see that file for why this needs no
+     separate leader-check requirement, and why it's two Modifiers rather
+     than one. -->
+<Database>
+	<TraitModifiers>
+		<Row TraitType="TRAIT_LEADER_CONFUCIUS_ABILITY" ModifierId="MOD_BETTER_CLOVER_CONFUCIUS_DOUBLE_PLAYER_YIELDS"/>
+		<Row TraitType="TRAIT_LEADER_CONFUCIUS_ABILITY" ModifierId="MOD_BETTER_CLOVER_CONFUCIUS_DOUBLE_CITY_YIELDS"/>
+	</TraitModifiers>
+</Database>

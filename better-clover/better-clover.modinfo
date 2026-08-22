@@ -37,11 +37,15 @@
 			</Actions>
 		</ActionGroup>
 
-		<!-- GAME scope: the map script and its text, no database work (the
-		     Maps table lives only in the frontend/configuration database, not
-		     the gameplay database). -->
+		<!-- GAME scope: the map script and its text, plus Confucius's flat
+		     +100% yield bonus (game-effects.xml defines the Modifier,
+		     leader-abilities.xml attaches it to his existing ability trait). -->
 		<ActionGroup id="better-clover-game" scope="game" criteria="always">
 			<Actions>
+				<UpdateDatabase>
+					<Item>config/game-effects.xml</Item>
+					<Item>config/leader-abilities.xml</Item>
+				</UpdateDatabase>
 				<UpdateText>
 					<Item>text/en_us/BetterCloverMapText.xml</Item>
 				</UpdateText>
