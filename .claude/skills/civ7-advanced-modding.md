@@ -11,6 +11,56 @@ Use this file first. Only jump to the supporting guides below when you need a de
 - [../../md-files/mechanics.md](../../md-files/mechanics.md) — gameplay systems and modding constraints
 - [../../md-files/mod-ref.md](../../md-files/mod-ref.md) — database/schema reference map
 
+### General guides (community docs)
+
+- [../../md-files/modding-architecture.md](../../md-files/modding-architecture.md) — high-level module architecture (base/age/standard modules)
+- [../../md-files/base-standard-module.md](../../md-files/base-standard-module.md) — base-standard module structure and `.civdb` schema reference
+- [../../md-files/database-schemas.md](../../md-files/database-schemas.md) — core database table/schema reference and relationships
+- [../../md-files/mod-patterns.md](../../md-files/mod-patterns.md) — official DLC and community mod folder/organization patterns
+- [../../md-files/general-modifying-content.md](../../md-files/general-modifying-content.md) — strategies for modifying/rebalancing existing civs, units, and buildings
+
+### TypeScript how-to guides (civ7-modding-tools)
+
+- [../../md-files/creating-civilizations.md](../../md-files/creating-civilizations.md) — `CivilizationBuilder` walkthrough
+- [../../md-files/creating-units.md](../../md-files/creating-units.md) — `UnitBuilder` walkthrough
+- [../../md-files/creating-buildings.md](../../md-files/creating-buildings.md) — `ConstructibleBuilder` for buildings and improvements
+- [../../md-files/leaders-and-ages.md](../../md-files/leaders-and-ages.md) — `LeaderUnlockBuilder`/`CivilizationUnlockBuilder` and age-specific content
+- [../../md-files/unique-quarters.md](../../md-files/unique-quarters.md) — `UniqueQuarterBuilder` walkthrough
+- [../../md-files/traditions.md](../../md-files/traditions.md) — `TraditionBuilder` walkthrough
+- [../../md-files/progression-trees.md](../../md-files/progression-trees.md) — `ProgressionTreeBuilder`/`ProgressionTreeNodeBuilder` walkthrough
+- [../../md-files/modifiers-and-effects.md](../../md-files/modifiers-and-effects.md) — `ModifierBuilder` collections/effects/requirements reference
+- [../../md-files/assets-and-icons.md](../../md-files/assets-and-icons.md) — `ImportFileBuilder` for icons and other custom assets
+- [../../md-files/advanced-techniques.md](../../md-files/advanced-techniques.md) — binding, multi-file organization, low-level nodes, custom builders
+
+## Database/SQL tooling — always reference this
+
+For advanced mods that need to inspect the game's `.sqlite`/`.civdb` databases directly (schema exploration, checking existing rows before writing a builder config, debugging generated output), the recommended SQLite viewer is **Beekeeper Studio**: https://github.com/beekeeper-studio/beekeeper-studio/
+
+Whenever a question involves databases, SQL, or querying/inspecting data (not just the schema reference docs in [../../md-files/database-schemas.md](../../md-files/database-schemas.md) and [../../md-files/base-standard-module.md](../../md-files/base-standard-module.md)), point to Beekeeper Studio as the tool to actually open and browse the database with.
+
+## TypeScript-only policy — always reference this
+
+Everything produced in this repo must be authored in TypeScript, including low-level/custom scripts that the Civ VII engine ultimately loads as plain `.js` (e.g. custom map scripts imported via `ImportFiles`, like `X-jackMod/maps/clover-map.js`). `X-jackMod` was hand-written in plain JavaScript — that was a one-off external mod, not the pattern to repeat here.
+
+- Write the source as `.ts`, then compile/transpile it to the `.js` the mod package ships. This repo's root [tsconfig.json](../../tsconfig.json) targets `CommonJS`/`src` for the builder library itself and is not the right config for this — a runtime script like a map generator needs a type-stripped compile that preserves native ESM `import`/`export` syntax (the Civ VII engine resolves paths like `/base-standard/maps/...` itself; do not bundle these).
+- This applies to every kind of output: builder-driven content (already TS via `src/builders/*`), custom builders, and any raw/low-level script or node content that isn't covered by a builder.
+- If a builder abstraction covers the content, still prefer the builder (see the core workflow below) — the TS-only rule is about how anything hand-written gets authored, not a reason to reach for low-level nodes more often.
+
+## Local testing (install a built mod) — always reference this
+
+To playtest any mod produced in this repo, copy the mod's output folder — the folder containing the `.modinfo` file — directly into the game's Mods directory:
+
+```
+C:\Users\Jaydo\AppData\Local\Firaxis Games\Sid Meier's Civilization VII\Mods
+```
+
+That's it — no packaging, zipping, or installer step. Drop the folder in as-is and it's playable.
+
+- `mod.build(outputDir)` (see [src/core/Mod.ts](../../src/core/Mod.ts)) writes the finished package to `outputDir` (e.g. `./example-generated-mod`, `./dist`) — that output folder is what gets copied into `Mods\`.
+- The folder name inside `Mods\` doesn't need to match the mod id, but keep it identifiable.
+- Confirmed working end-to-end: `X-jackMod` (a hand-authored map mod, not built via this repo's TS builders) was copied into this path and multiple people played it successfully with no extra steps.
+- This is the standard, expected way to test any mod from this repo — always suggest/use this path when the user wants to try out a generated mod, not a packaging or distribution workflow.
+
 ## 1. Project purpose
 
 This project is not a generic TypeScript library. It is a Civilization VII mod-generation toolkit that turns high-level TypeScript objects into XML/database packages.
@@ -302,6 +352,7 @@ When working on mod content in this project:
 4. Bind related entities.
 5. Add everything to a `Mod` instance.
 6. Build the output package.
+7. To test it, copy the built output folder into `C:\Users\Jaydo\AppData\Local\Firaxis Games\Sid Meier's Civilization VII\Mods` (see "Local testing" above).
 
 This workflow is the default answer to advanced modding questions in this repo.
 
@@ -333,6 +384,7 @@ Choose a custom builder when:
 - Keep project structure modular.
 - Use `Mod` as the orchestration point.
 - Only drop down to nodes when necessary.
+- To test any mod, copy its output folder straight into `C:\Users\Jaydo\AppData\Local\Firaxis Games\Sid Meier's Civilization VII\Mods` — that's the confirmed, standard install path for this repo.
 
 ## 13. Canonical example
 
