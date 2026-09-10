@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Flat +100% (doubled) Gold/Science/Production/Culture/Happiness/Food for
+     whichever player is playing as Confucius, starting turn 6 (no boost at
+     all on turns 1-5). Wired to his existing TRAIT_LEADER_CONFUCIUS_ABILITY
+     in leader-abilities.xml - the same mechanism his three vanilla abilities
+     (CONFUCIUS_MOD_CITY_GROWTH, CONFUCIUS_MOD_WORKER_SCIENCE,
+     CONFUCIUS_MOD_AGENDA_GUANXI, all in base-standard/data/leaders.xml) use,
+     so no leader-check requirement is needed here: the trait is only ever
+     granted to LEADER_CONFUCIUS players in the first place, and a leader's
+     own ability trait persists across every age regardless of which
+     civilization they're currently paired with.
+
+     Two separate Modifiers, not one, because these yields are computed
+     through two different pipelines - confirmed both by live in-game A/B
+     testing (Food/Production showed zero effect under the player-level
+     modifier while Gold/Science/Culture/Happiness doubled cleanly) and by
+     precedent in the real game files: age-modern/data/advanced-start-
+     gameeffects.xml's own "Leader Card Boon" set uses
+     collection="COLLECTION_PLAYER_CITIES" effect="EFFECT_CITY_ADJUST_YIELD"
+     for its Food boon specifically, while its Gold/Science/Culture/Influence
+     boons all use collection="COLLECTION_OWNER" effect=
+     "EFFECT_PLAYER_ADJUST_YIELD" - Food (and Production, the same kind of
+     locally-consumed city resource) is computed per-city and never reaches
+     the player-level stockpile adjustment EFFECT_PLAYER_ADJUST_YIELD reads
+     from.
+
+     Each Modifier carries its own SubjectRequirements/REQUIREMENT_GAME_TURN_
+     ATLEAST gate (Amount=6) rather than a shared RequirementSet, matching
+     this file's existing one-off-Modifier style; "permanent" still just
+     means "not a timed effect" - it does not defeat the requirement re-check,
+     the game re-evaluates SubjectRequirements every time the collection's
+     yield is recomputed. -->
+<GameEffects xmlns="GameEffects">
+	<Modifier id="MOD_BETTER_CLOVER_CONFUCIUS_DOUBLE_PLAYER_YIELDS" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_YIELD" permanent="true">
+		<SubjectRequirements>
+			<Requirement type="REQUIREMENT_GAME_TURN_ATLEAST">
+				<Argument name="Amount">6</Argument>
+			</Requirement>
+		</SubjectRequirements>
+		<Argument name="YieldType">YIELD_GOLD,YIELD_SCIENCE,YIELD_CULTURE,YIELD_HAPPINESS</Argument>
+		<Argument name="Percent">100</Argument>
+		<Argument name="Tooltip">LOC_BETTER_CLOVER_CONFUCIUS_YIELD_BOOST_NAME</Argument>
+	</Modifier>
+	<Modifier id="MOD_BETTER_CLOVER_CONFUCIUS_DOUBLE_CITY_YIELDS" collection="COLLECTION_PLAYER_CITIES" effect="EFFECT_CITY_ADJUST_YIELD" permanent="true">
+		<SubjectRequirements>
+			<Requirement type="REQUIREMENT_GAME_TURN_ATLEAST">
+				<Argument name="Amount">6</Argument>
+			</Requirement>
+		</SubjectRequirements>
+		<Argument name="YieldType">YIELD_FOOD,YIELD_PRODUCTION</Argument>
+		<Argument name="Percent">100</Argument>
+		<Argument name="Tooltip">LOC_BETTER_CLOVER_CONFUCIUS_YIELD_BOOST_NAME</Argument>
+	</Modifier>
+</GameEffects>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="d-day-simulator-map" version="1.0" xmlns="ModInfo">
+	<Properties>
+		<Name>D-Day Simulator</Name>
+		<Description>The map is split down the middle. The west half is one defended mainland with zero resources: its entire west coastline is a mountain wall from the top of the map to the bottom, a wide interior of buildable land for towns, defensive ridges just inland of the beach, and a long sand beach along its east coast that attackers hit first. The east half is two very large islands, one flush against the top of the map and one against the bottom, rich in rivers, resources, and a flat +5 gold/science/culture/happiness/food/influence bonus on every tile. Built for 1 defender vs up to 4 attackers.</Description>
+		<Authors>D-Day Simulator</Authors>
+		<Package>Mod</Package>
+	</Properties>
+
+	<Dependencies>
+		<Mod id="base-standard" title="LOC_MODULE_BASE_STANDARD_NAME"/>
+	</Dependencies>
+
+	<ActionCriteria>
+		<Criteria id="always">
+			<AlwaysMet></AlwaysMet>
+		</Criteria>
+	</ActionCriteria>
+
+	<ActionGroups>
+		<!-- SHELL scope: registers the map in the frontend's Maps table (see
+		     config/config.xml) so it shows up as a selectable Map Type in
+		     Advanced Options, loads the localized Name/Description shown
+		     there, and imports the script itself so the frontend can resolve
+		     it while validating the chosen setup. -->
+		<ActionGroup id="d-day-simulator-shell" scope="shell" criteria="always">
+			<Actions>
+				<UpdateDatabase>
+					<Item>config/config.xml</Item>
+				</UpdateDatabase>
+				<UpdateText>
+					<Item>text/en_us/DDaySimulatorMapText.xml</Item>
+				</UpdateText>
+				<ImportFiles>
+					<Item>maps/d-day-simulator-map.js</Item>
+				</ImportFiles>
+			</Actions>
+		</ActionGroup>
+
+		<!-- GAME scope: the map script and its text, plus the attacker-island flat
+		     yield bonus (config/game-effects.xml - see the Modifier comments there
+		     for why it's gated on BIOME_TROPICAL). -->
+		<ActionGroup id="d-day-simulator-game" scope="game" criteria="always">
+			<Actions>
+				<UpdateDatabase>
+					<Item>config/game-effects.xml</Item>
+				</UpdateDatabase>
+				<UpdateText>
+					<Item>text/en_us/DDaySimulatorMapText.xml</Item>
+				</UpdateText>
+				<ImportFiles>
+					<Item>maps/d-day-simulator-map.js</Item>
+				</ImportFiles>
+			</Actions>
+		</ActionGroup>
+	</ActionGroups>
+</Mod>

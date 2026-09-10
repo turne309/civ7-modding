@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database>
+	<!-- Registers this map script so it shows up as a selectable "Map Type" in
+	     the Advanced Options setup screen, alongside Continents Plus, Fractal,
+	     etc. Same verified pattern as better-clover/config/config.xml: the
+	     Maps table's primary key is (Domain, File); Domain defaults to
+	     "StandardMaps" so it's omitted here. File uses the "{modId}relative/path"
+	     convention - {d-day-simulator-map} resolves to this mod's own package
+	     root, matching the id in d-day-simulator.modinfo. -->
+	<Maps>
+		<Row File="{d-day-simulator-map}maps/d-day-simulator-map.js" Name="LOC_MAP_D_DAY_SIMULATOR_NAME" Description="LOC_MAP_D_DAY_SIMULATOR_DESCRIPTION" SortIndex="81"/>
+	</Maps>
+</Database>

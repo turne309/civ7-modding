@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database>
+	<EnglishText>
+		<Row Tag="LOC_MAP_D_DAY_SIMULATOR_NAME">
+			<Text>D-Day Simulator</Text>
+		</Row>
+		<Row Tag="LOC_MAP_D_DAY_SIMULATOR_DESCRIPTION">
+			<Text>One defended mainland with zero resources faces two invasion islands across an open channel. The mainland's entire west coast is a mountain wall from the top of the map to the bottom; its interior has plenty of room for towns, a line of defensive ridges just inland of the beach, and a long sand beach along its east coast is the only place to land. The two attacker islands - one flush against the top of the map, one against the bottom - are huge, river-laced, loaded with resources, and every tile carries a flat +5 gold/science/culture/happiness/food/influence bonus. Built for 1 defender vs up to 4 attackers.</Text>
+		</Row>
+		<Row Tag="LOC_D_DAY_SIMULATOR_ISLAND_YIELD_BOOST_NAME">
+			<Text>Invasion Staging Ground (D-Day Simulator)</Text>
+		</Row>
+	</EnglishText>
+</Database>

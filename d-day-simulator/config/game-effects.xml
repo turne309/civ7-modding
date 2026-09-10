@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Flat +5 Gold/Science/Culture/Happiness/Food/Influence on every attacker-
+     island tile. Verified pattern: base-standard/data/terrain-gameeffects.xml
+     (e.g. Barrier Reef) attaches a plot-yield Modifier to every city via
+     COLLECTION_ALL_CITIES + EFFECT_ATTACH_MODIFIERS, and the nested Modifier
+     (COLLECTION_CITY_PLOT_YIELDS + EFFECT_PLOT_ADJUST_YIELD) does the actual
+     per-plot yield adjustment, gated by SubjectRequirements. Real yields only
+     ever apply to a city's own plots in this engine - there is no "every
+     plot on the map, owned or not" collection - so, same as every other
+     yield source in the game (resources included), this manifests once a
+     plot is part of a city's territory, which for these islands is quick.
+
+     The SubjectRequirements gate is REQUIREMENT_PLOT_BIOME_TYPE_MATCHES
+     BIOME_TROPICAL. There is no Requirement type in the shipped game data
+     for "this plot is on landmass/continent X", so biome is the mechanism:
+     maps/d-day-simulator-map.ts (generateEdgeIsland) forces every attacker-
+     island tile, and only those tiles, to BIOME_TROPICAL - the mainland,
+     beach, mountain wall, and channel islets never use it (see the
+     ISLAND_BIOME comment there). REQUIREMENT_PLOT_IS_NATURAL_WONDER
+     inverse="true" mirrors the same exclusion Barrier Reef/Hoerikwaggo/
+     Iguazu Falls use, in case a Natural Wonder lands on an island tile. -->
+<GameEffects xmlns="GameEffects">
+	<Modifier id="MOD_D_DAY_SIMULATOR_ATTACH_ISLAND_YIELDS" collection="COLLECTION_ALL_CITIES" effect="EFFECT_ATTACH_MODIFIERS" permanent="true">
+		<Argument name="ModifierId">MOD_D_DAY_SIMULATOR_ISLAND_PLOT_YIELDS</Argument>
+	</Modifier>
+	<Modifier id="MOD_D_DAY_SIMULATOR_ISLAND_PLOT_YIELDS" collection="COLLECTION_CITY_PLOT_YIELDS" effect="EFFECT_PLOT_ADJUST_YIELD">
+		<SubjectRequirements>
+			<Requirement type="REQUIREMENT_PLOT_BIOME_TYPE_MATCHES">
+				<Argument name="BiomeType">BIOME_TROPICAL</Argument>
+			</Requirement>
+			<Requirement type="REQUIREMENT_PLOT_IS_NATURAL_WONDER" inverse="true"/>
+		</SubjectRequirements>
+		<Argument name="YieldType">YIELD_GOLD, YIELD_SCIENCE, YIELD_CULTURE, YIELD_HAPPINESS, YIELD_FOOD, YIELD_INFLUENCE</Argument>
+		<Argument name="Amount">5</Argument>
+		<Argument name="Tooltip">LOC_D_DAY_SIMULATOR_ISLAND_YIELD_BOOST_NAME</Argument>
+	</Modifier>
+</GameEffects>

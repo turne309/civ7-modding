@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database>
+	<EnglishText>
+		<Row Tag="LOC_MAP_BETTER_CLOVER_NAME">
+			<Text>Better Clover</Text>
+		</Row>
+		<Row Tag="LOC_MAP_BETTER_CLOVER_DESCRIPTION">
+			<Text>One large circular island at the centre of the world, ringed by six more islands stamped from the same template - identical in size and shape, and separated from the centre and each other by open ocean. Built for exactly 6 players on Huge.</Text>
+		</Row>
+		<Row Tag="LOC_BETTER_CLOVER_CONFUCIUS_YIELD_BOOST_NAME">
+			<Text>Confucius's Wisdom (Better Clover)</Text>
+		</Row>
+	</EnglishText>
+</Database>

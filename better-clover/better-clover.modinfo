@@ -37,9 +37,8 @@
 			</Actions>
 		</ActionGroup>
 
-		<!-- GAME scope: the map script and its text, plus Confucius's flat
-		     +100% yield bonus (game-effects.xml defines the Modifier,
-		     leader-abilities.xml attaches it to his existing ability trait). -->
+		<!-- GAME scope: the map script and its text, plus a minor leader
+		     yield adjustment (see game-effects.xml / leader-abilities.xml). -->
 		<ActionGroup id="better-clover-game" scope="game" criteria="always">
 			<Actions>
 				<UpdateDatabase>
